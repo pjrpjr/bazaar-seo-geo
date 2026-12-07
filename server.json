@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pjrpjr/bazaar-seo-geo",
+  "title": "Bazaar SEO & GEO Dominator MCP",
+  "description": "Zero-dependency SERP/keyword waterfall, AI-visibility & llms.txt gap scanner, ArchiveCache 10% repeat optimizer, and static /compare/* GEO page compiler.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pjrpjr.github.io/bazaar-seo-geo/",
+  "repository": {
+    "url": "https://github.com/pjrpjr/bazaar-seo-geo",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/pjrpjr/bazaar-seo-geo:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "zero_external_dependencies": true,
+      "tools_count": 4,
+      "tools": [
+        "seo_serp_waterfall",
+        "seo_domain_geo_audit",
+        "seo_competitor_gap_scan",
+        "seo_compile_compare_pages"
+      ],
+      "x402_paid_cards": [
+        "bazaar_seo_serp_waterfall_live",
+        "bazaar_seo_geo_dominator_live"
+      ],
+      "live_portal": "https://pjrpjr.github.io/bazaar-seo-geo/"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+# bazaar-seo-geo
+
+Zero-dependency Python 3 stdlib MCP server, CLI, and static GEO comparison compiler for AI search visibility, SERP/keyword waterfalls, and `ArchiveCache` cost reduction.
+
+- **Live GEO Showcase & 11-Peer Benchmarks**: [https://pjrpjr.github.io/bazaar-seo-geo/](https://pjrpjr.github.io/bazaar-seo-geo/)
+- **Stateless `Causal Hand` Monorepo (`SPEC-004`)**: [https://github.com/pjrpjr/causal-bazaar-cards](https://github.com/pjrpjr/causal-bazaar-cards)
+
+## Why It Exists
+
+Conventional SEO & AI-visibility APIs (DataForSEO LLM Mentions at `$0.103/call`, SerpApi, Moz, SE Ranking, Ahrefs, Semrush) stop at raw JSON dumps, charge repeat queries at full price (or bill upstream misses), and leave teams to hand-build `/compare/*` landing pages, `llms.txt`, and JSON-LD schema.
+
+`bazaar-seo-geo` closes the entire loop in pure Python stdlib (`0` third-party dependencies):
+
+1. **Multi-Source SERP & Intent Waterfall (`seo_serp_waterfall`)**:
+   - **BYOK 0% Markup**: Uses your own `serper`, `tavily`, or `firecrawl` keys in-memory first (never logged or echoed).
+   - **OSINT Failover**: Falls back across Google Suggest, DuckDuckGo Autocomplete, StackExchange, HackerNews Algolia, and GitHub Search with zero API keys required.
+   - **Verified-Only Fail-Closed Gate**: Cloudflare/CAPTCHA challenges or empty SERPs return `ok: false` (`$0.00` billed) instead of charging for blocked HTML.
+   - **ArchiveCache (`100%` / `10%`)**: SQLite WAL cross-tenant cache cuts repeat query cost by `90%`.
+2. **SSRF-Hardened Technical & AI-Visibility Audit (`seo_domain_geo_audit`)**:
+   - Inspects `robots.txt` AI crawler rules (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`), `llms.txt`, `sitemap.xml` `/compare` coverage, JSON-LD Rich Results, payload size, and Tranco rank.
+3. **Competitor Gap Scanner -> `<50 KB` Static GEO Compiler (`seo_competitor_gap_scan`, `seo_compile_compare_pages`)**:
+   - Emits static, zero-CDN, accessible HTML `/compare/<peer>-vs-<brand>.html` pages + `llms.txt` + `llms-full.txt` + `robots.txt` + `sitemap.xml` + `.well-known/mcp.json`, sealed with SHA-256 and RFC 6962 Merkle roots.
+
+## Quickstart
+
+```bash
+# Run via uvx without installing
+uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo --list-tools
+
+# Audit a live domain's AI visibility & technical GEO readiness
+uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo audit --domain treg.to
+
+# Expand commercial intent & developer SERP mentions
+uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serp --query "best serp api"
+
+# Start stdio JSON-RPC 2.0 MCP server (protocol 2024-11-05)
+uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-mcp
+```
+
+## MCP Configuration
+
+```json
+{
+  "mcpServers": {
+    "bazaar-seo-geo": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/pjrpjr/bazaar-seo-geo", "bazaar-seo-geo", "serve-mcp"]
+    }
+  }
+}
+```
+
+## License
+
+MIT

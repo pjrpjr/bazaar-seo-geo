@@ -1,0 +1,22 @@
+# bazaar-seo-geo
+
+> Zero-dependency Python 3 stdlib MCP server, CLI, and static /compare/* GEO compiler.
+
+## Docs & Discovery
+- [Homepage](https://pjrpjr.github.io/bazaar-seo-geo/)
+- [llms-full.txt](https://pjrpjr.github.io/bazaar-seo-geo/llms-full.txt)
+- [Sitemap](https://pjrpjr.github.io/bazaar-seo-geo/sitemap.xml)
+- [MCP Manifest](https://pjrpjr.github.io/bazaar-seo-geo/.well-known/mcp.json)
+
+## Live 11-Peer Comparisons
+- [treg.to vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/treg-to-vs-causal-bazaar.html): 123410B HTML, llms.txt=True, JSON-LD=1, gaps=bloated_html_over_50kb
+- [DataForSEO vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/dataforseo-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=1, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [SerpApi vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/serpapi-vs-causal-bazaar.html): 222720B HTML, llms.txt=True, JSON-LD=0, gaps=missing_jsonld_schema, missing_compare_funnel, bloated_html_over_50kb
+- [Apify vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/apify-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=3, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [Firecrawl vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/firecrawl-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=2, gaps=bloated_html_over_50kb
+- [Tavily vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/tavily-vs-causal-bazaar.html): 193694B HTML, llms.txt=True, JSON-LD=2, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [Exa vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/exa-ai-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=3, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [Serper vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/serper-vs-causal-bazaar.html): 250000B HTML, llms.txt=False, JSON-LD=0, gaps=missing_llms_txt, missing_jsonld_schema, missing_compare_funnel, bloated_html_over_50kb
+- [Ahrefs vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/ahrefs-api-vs-causal-bazaar.html): 250000B HTML, llms.txt=False, JSON-LD=2, gaps=missing_llms_txt, missing_compare_funnel, bloated_html_over_50kb
+- [Semrush vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/semrush-api-vs-causal-bazaar.html): 178231B HTML, llms.txt=True, JSON-LD=1, gaps=bloated_html_over_50kb
+- [Monid vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/monid-ai-vs-causal-bazaar.html): 139965B HTML, llms.txt=True, JSON-LD=2, gaps=missing_compare_funnel, bloated_html_over_50kb

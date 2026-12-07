@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bazaar-seo-geo"
+version = "1.0.0"
+description = "Zero-dependency Python 3 stdlib MCP server & CLI for multi-source SERP/keyword waterfalls, AI-visibility (llms.txt/JSON-LD/crawler) auditing, ArchiveCache 10% repeat pricing, and sub-50KB static /compare/* GEO site compilation."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+authors = [
+  {name = "bazaar-seo-geo Contributors"}
+]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "seo",
+  "geo",
+  "aeo",
+  "serp",
+  "llms-txt",
+  "json-ld",
+  "ai-visibility",
+  "zero-dependency"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/bazaar-seo-geo/"
+Repository = "https://github.com/pjrpjr/bazaar-seo-geo"
+Issues = "https://github.com/pjrpjr/bazaar-seo-geo/issues"
+
+[project.scripts]
+bazaar-seo-geo = "bazaar_seo_geo.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["bazaar_seo_geo*"]
+
+[tool.setuptools.package-data]
+bazaar_seo_geo = ["data/*.json"]

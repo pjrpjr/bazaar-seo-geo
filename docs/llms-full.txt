@@ -1,0 +1,340 @@
+# bazaar-seo-geo
+
+> Zero-dependency Python 3 stdlib MCP server, CLI, and static /compare/* GEO compiler.
+
+## Docs & Discovery
+- [Homepage](https://pjrpjr.github.io/bazaar-seo-geo/)
+- [llms-full.txt](https://pjrpjr.github.io/bazaar-seo-geo/llms-full.txt)
+- [Sitemap](https://pjrpjr.github.io/bazaar-seo-geo/sitemap.xml)
+- [MCP Manifest](https://pjrpjr.github.io/bazaar-seo-geo/.well-known/mcp.json)
+
+## Live 11-Peer Comparisons
+- [treg.to vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/treg-to-vs-causal-bazaar.html): 123410B HTML, llms.txt=True, JSON-LD=1, gaps=bloated_html_over_50kb
+- [DataForSEO vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/dataforseo-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=1, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [SerpApi vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/serpapi-vs-causal-bazaar.html): 222720B HTML, llms.txt=True, JSON-LD=0, gaps=missing_jsonld_schema, missing_compare_funnel, bloated_html_over_50kb
+- [Apify vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/apify-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=3, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [Firecrawl vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/firecrawl-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=2, gaps=bloated_html_over_50kb
+- [Tavily vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/tavily-vs-causal-bazaar.html): 193694B HTML, llms.txt=True, JSON-LD=2, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [Exa vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/exa-ai-vs-causal-bazaar.html): 250000B HTML, llms.txt=True, JSON-LD=3, gaps=missing_compare_funnel, bloated_html_over_50kb
+- [Serper vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/serper-vs-causal-bazaar.html): 250000B HTML, llms.txt=False, JSON-LD=0, gaps=missing_llms_txt, missing_jsonld_schema, missing_compare_funnel, bloated_html_over_50kb
+- [Ahrefs vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/ahrefs-api-vs-causal-bazaar.html): 250000B HTML, llms.txt=False, JSON-LD=2, gaps=missing_llms_txt, missing_compare_funnel, bloated_html_over_50kb
+- [Semrush vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/semrush-api-vs-causal-bazaar.html): 178231B HTML, llms.txt=True, JSON-LD=1, gaps=bloated_html_over_50kb
+- [Monid vs Causal Bazaar](https://pjrpjr.github.io/bazaar-seo-geo/compare/monid-ai-vs-causal-bazaar.html): 139965B HTML, llms.txt=True, JSON-LD=2, gaps=missing_compare_funnel, bloated_html_over_50kb
+
+## Raw Measured JSON Snapshot
+```json
+{
+  "captured_at_utc": "2026-12-07T15:35:14Z",
+  "peers": [
+    {
+      "slug": "treg-to",
+      "domain": "treg.to",
+      "base_url": "https://treg.to",
+      "home_status": 200,
+      "home_bytes": 123410,
+      "home_ms": 895,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 16277,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": true,
+      "home_jsonld_count": 1,
+      "tranco_rank": 157940,
+      "hn_mentions": 2,
+      "sha256": "9bcde6a3a17efa8c86939f5f72ff32a00de7994fa7e66cefcade482f09746d89",
+      "name": "treg.to",
+      "category": "Agent Tool Catalog",
+      "baseline_call_usd": 0.103,
+      "pricing_note": "Routes DataForSEO AI Mentions at $0.103/call; 2 of 3 routed backlink/SERP providers bill misses; 10% own-team cache.",
+      "structural_gap": "Returns raw JSON only; zero automated /compare/* HTML + JSON-LD publishing; 0 AI Mode SERP hits on 'best serp and seo api for ai agents' (call_id 01a25124).",
+      "gaps": [
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "dataforseo",
+      "domain": "dataforseo.com",
+      "base_url": "https://dataforseo.com",
+      "home_status": 200,
+      "home_bytes": 250000,
+      "home_ms": 353,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 221828,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 1,
+      "tranco_rank": 55523,
+      "hn_mentions": 6,
+      "sha256": "feabfbcc4ba4a46a8d5f1b64ef8832b518df424fed7f22aa4b8f185743aa6af6",
+      "name": "DataForSEO",
+      "category": "Wholesale SEO Data API",
+      "baseline_call_usd": 0.103,
+      "pricing_note": "$0.101-$0.105 per live LLM Mentions call; $50 minimum prepaid deposit; no cross-tenant ArchiveCache.",
+      "structural_gap": "221,828 B llms.txt payload; zero /compare/* pages in sitemap; does not generate or deploy finished GEO pages.",
+      "gaps": [
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "serpapi",
+      "domain": "serpapi.com",
+      "base_url": "https://serpapi.com",
+      "home_status": 200,
+      "home_bytes": 222720,
+      "home_ms": 148,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 46912,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 0,
+      "tranco_rank": 34611,
+      "hn_mentions": 329,
+      "sha256": "76aaadc657d88b5f19c055fdaff4a2f4d56dd2de243eb369894a85d465aaa2d6",
+      "name": "SerpApi",
+      "category": "Managed SERP Scraper",
+      "baseline_call_usd": 0.015,
+      "pricing_note": "$75/mo for 5,000 searches ($0.015/search) or subscription tiers; zero cross-tenant repeat discount.",
+      "structural_gap": "0 JSON-LD blocks on measured homepage; no /compare/* sitemap pages; does not audit llms.txt or publish GEO portals.",
+      "gaps": [
+        "missing_jsonld_schema",
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "apify",
+      "domain": "apify.com",
+      "base_url": "https://apify.com",
+      "home_status": 200,
+      "home_bytes": 250000,
+      "home_ms": 324,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 17592,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 3,
+      "tranco_rank": 13731,
+      "hn_mentions": 165,
+      "sha256": "9440062dd31f5726c75130a9a7099404814d964d82de23d45f5c615439ec5230",
+      "name": "Apify",
+      "category": "Actor Scraping Marketplace",
+      "baseline_call_usd": 0.01,
+      "pricing_note": "Compute units + actor pay-per-event pricing across fragmented third-party actors.",
+      "structural_gap": "Requires wiring separate SERP, Ahrefs, and AI-tracker actors; zero unified ArchiveCache or TG-008 static site compiler.",
+      "gaps": [
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "firecrawl",
+      "domain": "firecrawl.dev",
+      "base_url": "https://www.firecrawl.dev",
+      "home_status": 200,
+      "home_bytes": 250000,
+      "home_ms": 390,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 25223,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": true,
+      "home_jsonld_count": 2,
+      "tranco_rank": 28853,
+      "hn_mentions": 36,
+      "sha256": "8bfbe8cfaff8cd596bf5be27966e2909b3a2721e7af727c721f005f1b0ff38d5",
+      "name": "Firecrawl",
+      "category": "Web-to-Markdown & Search API",
+      "baseline_call_usd": 0.01,
+      "pricing_note": "$16-$83/mo credit plans or ~$0.01/search; geared toward markdown extraction rather than SEO/backlink/AI-citation waterfalls.",
+      "structural_gap": "Does not expose Google Suggest intent clustering, Tranco/CommonCrawl authority, or /compare/* GEO generation.",
+      "gaps": [
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "tavily",
+      "domain": "tavily.com",
+      "base_url": "https://tavily.com",
+      "home_status": 200,
+      "home_bytes": 193694,
+      "home_ms": 401,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 24059,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 2,
+      "tranco_rank": 27146,
+      "hn_mentions": 7,
+      "sha256": "14a33ff29778a4432623e85452079b48089ea183e2986a46700436f3cbe68d8e",
+      "name": "Tavily",
+      "category": "AI Search API",
+      "baseline_call_usd": 0.008,
+      "pricing_note": "$0.008/credit pay-as-you-go or monthly subscription; semantic RAG ranking rather than technical SEO/SERP audit.",
+      "structural_gap": "Zero /compare/* sitemap funnel; does not inspect robots.txt AI crawler blocks or emit Schema.org FAQPage/SoftwareApplication markup.",
+      "gaps": [
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "exa-ai",
+      "domain": "exa.ai",
+      "base_url": "https://exa.ai",
+      "home_status": 200,
+      "home_bytes": 250000,
+      "home_ms": 179,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 14668,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 3,
+      "tranco_rank": 20204,
+      "hn_mentions": 88,
+      "sha256": "9b133a02fef0e1869a0988011380f6b5f55b1d09ef0da97d451ba081e58d23d9",
+      "name": "Exa",
+      "category": "Neural Search Engine",
+      "baseline_call_usd": 0.1,
+      "pricing_note": "Neural search & contents pricing up to $0.10/call for deep research routes.",
+      "structural_gap": "Semantic index re-ranks away from true Google SERP positions; zero /compare/* funnel or technical GEO readiness grading.",
+      "gaps": [
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "serper",
+      "domain": "serper.dev",
+      "base_url": "https://serper.dev",
+      "home_status": 200,
+      "home_bytes": 250000,
+      "home_ms": 357,
+      "llms_txt_status": 404,
+      "llms_txt_live": false,
+      "llms_txt_bytes": 0,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 404,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 0,
+      "tranco_rank": 61864,
+      "hn_mentions": 85,
+      "sha256": "3131acb58fe4ac1d804b665f40a02fe5ec7b0bf6f84a90ceaf01b25add6b0456",
+      "name": "Serper",
+      "category": "Fast Google SERP API",
+      "baseline_call_usd": 0.001,
+      "pricing_note": "$50+ prepaid credit packs (~$0.001/query); fast raw JSON only, no cross-tenant 10% cache.",
+      "structural_gap": "Missing llms.txt (HTTP 404), missing sitemap.xml (HTTP 404), 0 JSON-LD blocks on homepage, and zero GEO page compiler.",
+      "gaps": [
+        "missing_llms_txt",
+        "missing_jsonld_schema",
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "ahrefs-api",
+      "domain": "ahrefs.com",
+      "base_url": "https://ahrefs.com",
+      "home_status": 200,
+      "home_bytes": 250000,
+      "home_ms": 177,
+      "llms_txt_status": 404,
+      "llms_txt_live": false,
+      "llms_txt_bytes": 0,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 2,
+      "tranco_rank": 2202,
+      "hn_mentions": 201,
+      "sha256": "aa94777054070c41158f7a5945aa1a1b42279b21c53a93acd843deef9529c6f8",
+      "name": "Ahrefs",
+      "category": "Enterprise SEO Suite",
+      "baseline_call_usd": 0.25,
+      "pricing_note": "$129-$1,499/mo SaaS lock-in; API v3 gated behind $999+/mo Enterprise plans.",
+      "structural_gap": "Missing llms.txt (HTTP 404), zero /compare/* sitemap pages, and prohibitive API entry floor for autonomous agents.",
+      "gaps": [
+        "missing_llms_txt",
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "semrush-api",
+      "domain": "semrush.com",
+      "base_url": "https://www.semrush.com",
+      "home_status": 200,
+      "home_bytes": 178231,
+      "home_ms": 230,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 14952,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": true,
+      "home_jsonld_count": 1,
+      "tranco_rank": 2156,
+      "hn_mentions": 59,
+      "sha256": "a222d73a97d905e30dac44b2ac5c7cb4b6ad99d9f8824cf0d3d5d7912fc130ac",
+      "name": "Semrush",
+      "category": "Enterprise SEO & Marketing Suite",
+      "baseline_call_usd": 0.2,
+      "pricing_note": "$139.95-$499.95/mo plans plus paid API units; steep per-seat & unit overhead.",
+      "structural_gap": "Heavy 178 KB landing payload; zero open-source stdio MCP or x402 per-call micropayment rail.",
+      "gaps": [
+        "bloated_html_over_50kb"
+      ]
+    },
+    {
+      "slug": "monid-ai",
+      "domain": "monid.ai",
+      "base_url": "https://monid.ai",
+      "home_status": 200,
+      "home_bytes": 139965,
+      "home_ms": 466,
+      "llms_txt_status": 200,
+      "llms_txt_live": true,
+      "llms_txt_bytes": 14092,
+      "robots_status": 200,
+      "ai_bots_blocked": [],
+      "sitemap_status": 200,
+      "sitemap_has_compare": false,
+      "home_jsonld_count": 2,
+      "tranco_rank": 358774,
+      "hn_mentions": 9,
+      "sha256": "252b35b0d5b8d03701a74f39f2c1e89d2ddad90165dbdcf771b6fa53c420d3ee",
+      "name": "Monid",
+      "category": "Agent Tool Router",
+      "baseline_call_usd": 0.02,
+      "pricing_note": "Platform markup on top of third-party APIs with centralized account credit.",
+      "structural_gap": "Tranco #358,774; zero /compare/* funnel in sitemap; lacks verified-only ArchiveCache SEO & GEO output compilation.",
+      "gaps": [
+        "missing_compare_funnel",
+        "bloated_html_over_50kb"
+      ]
+    }
+  ]
+}
+```

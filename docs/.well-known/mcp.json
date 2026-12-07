@@ -1,0 +1,21 @@
+{
+  "schema_version": "2024-11-05",
+  "name": "io.github.pjrpjr/bazaar-seo-geo",
+  "homepage": "https://pjrpjr.github.io/bazaar-seo-geo/",
+  "repository": "https://github.com/pjrpjr/bazaar-seo-geo",
+  "stdio": {
+    "command": "uvx",
+    "args": [
+      "--from",
+      "git+https://github.com/pjrpjr/bazaar-seo-geo",
+      "bazaar-seo-geo",
+      "serve-mcp"
+    ]
+  },
+  "tools": [
+    "seo_serp_waterfall",
+    "seo_domain_geo_audit",
+    "seo_competitor_gap_scan",
+    "seo_compile_compare_pages"
+  ]
+}
