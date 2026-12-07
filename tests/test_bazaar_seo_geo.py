@@ -94,6 +94,22 @@ class TestBazaarSeoGeo(unittest.TestCase):
         self.assertEqual(lines[0]["result"]["protocolVersion"], "2024-11-05")
         self.assertEqual(len(lines[1]["result"]["tools"]), 4)
 
+    def test_ddg_waf_falls_back_to_stackexchange_wikipedia_github(self) -> None:
+        def se_wp_tx(method: str, url: str, headers: dict, body: bytes | None, timeout: float) -> tuple[int, str]:
+            if "html.duckduckgo.com" in url:
+                return 200, "<title>Just a moment...</title>cf-browser-verification"
+            if "api.stackexchange.com" in url:
+                return 200, json.dumps({"items": [{"title": "SERP Waterfall &amp; GEO", "link": "https://stackoverflow.com/questions/42", "score": 5, "answer_count": 1}]})
+            if "en.wikipedia.org" in url:
+                return 200, json.dumps({"query": {"search": [{"title": "Search engine optimization", "snippet": "<span>SEO</span> guide"}]}})
+            return 404, ""
+
+        res = run_serp_waterfall("serp waterfall", transport=se_wp_tx)
+        self.assertTrue(res["ok"])
+        self.assertGreaterEqual(res["serp_count"], 2)
+        self.assertEqual(res["served_by"], "osint:stackexchange")
+        self.assertEqual(res["serp_results"][1]["url"], "https://en.wikipedia.org/wiki/Search_engine_optimization")
+
 
 if __name__ == "__main__":
     unittest.main()
