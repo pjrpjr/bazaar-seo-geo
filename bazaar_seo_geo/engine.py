@@ -787,9 +787,10 @@ def _render_compare_page(peer: dict[str, Any], captured_at: str, portal_url: str
         f"<tr><td>/compare/* GEO Funnel</td><td>{_esc(peer['sitemap_has_compare'])}</td><td>11 verified /compare/* pages indexed in sitemap.xml</td></tr>"
         f"<tr><td>Key Architectural Gap</td><td>{_esc(peer['structural_gap'])}</td><td>Full pipeline: SERP/AI audit -&gt; static GEO build -&gt; MCP/x402</td></tr>"
         f"</tbody></table></section>"
-        f"<section><h2>Run Live Audit via CLI or Stdio MCP</h2>"
+        f"<section><h2>Run Live Audit via CLI, Stdio MCP, or Base x402</h2>"
         f"<pre>uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo audit --domain {_esc(peer['domain'])}\n"
-        f"uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-mcp</pre></section>"
+        f"uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-mcp\n"
+        f"curl -s -X POST https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro -H \"Content-Type: application/json\" -d '{{\"input\":{{\"domain\":\"{_esc(peer['domain'])}\"}}}}'</pre></section>"
         f"<footer><span>Capture SHA-256: <code>{_esc(peer.get('sha256', ''))}</code></span>"
         f"<span><a href=\"../\">Back to 11-Peer Hub</a></span></footer></main></body></html>"
     )
@@ -839,7 +840,7 @@ def compile_geo_site(
         "name": "bazaar-seo-geo",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.0.0",
+        "softwareVersion": "1.0.2",
         "license": "https://opensource.org/licenses/MIT",
         "url": f"{base}/",
         "codeRepository": "https://github.com/pjrpjr/bazaar-seo-geo",
@@ -880,7 +881,8 @@ def compile_geo_site(
         f"<a class=\"btn\" href=\"./compare/treg-to-vs-causal-bazaar.html\">treg.to vs Causal Bazaar</a>"
         f"<a class=\"btn\" href=\"https://github.com/pjrpjr/causal-bazaar-cards\">Causal Hands Monorepo</a></div>"
         f"<pre>uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo audit --domain treg.to\n"
-        f"uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-mcp</pre></header>"
+        f"uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-mcp\n"
+        f"curl -s -X POST https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro -H \"Content-Type: application/json\" -d '{{\"input\":{{\"query\":\"best serp api\"}}}}'</pre></header>"
         f"<div class=\"metrics\">"
         f"<div class=\"metric\"><div class=\"metric-val green\">10%</div><div class=\"metric-label\">Repeat query price via ArchiveCache (7d-30d TTL)</div></div>"
         f"<div class=\"metric\"><div class=\"metric-val\">$0.00</div><div class=\"metric-label\">Billing on empty, WAF-blocked, or failed hits</div></div>"
@@ -916,6 +918,10 @@ def compile_geo_site(
         "# bazaar-seo-geo\n\n"
         "> Zero-dependency Python 3 stdlib MCP server, CLI, and static /compare/* GEO compiler.\n\n"
         f"## Docs & Discovery\n- [Homepage]({base}/)\n- [llms-full.txt]({base}/llms-full.txt)\n- [Sitemap]({base}/sitemap.xml)\n- [MCP Manifest]({base}/.well-known/mcp.json)\n\n"
+        "## Live Base Mainnet USDC x402 Endpoints\n"
+        "- [Remote Streamable HTTP MCP (x402 v2)](https://bazaar-seo-geo.vercel.app/mcp): Pay-per-call USDC on Base (`eip155:8453`, $0.015-$0.120)\n"
+        "- [bazaar_seo_serp_waterfall_pro](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro): $0.015 first hit / $0.0015 ArchiveCache repeat ($0 miss)\n"
+        "- [bazaar_seo_geo_dominator_pro](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro): $0.120 first hit / $0.012 ArchiveCache repeat ($0 miss)\n\n"
         "## Live 11-Peer Comparisons\n" + "\n".join(llms_lines) + "\n"
     )
     llms_full = llms_txt + "\n## Raw Measured JSON Snapshot\n```json\n" + json.dumps({"captured_at_utc": captured_at, "peers": peers}, indent=2) + "\n```\n"
@@ -928,6 +934,14 @@ def compile_geo_site(
             "homepage": f"{base}/",
             "repository": "https://github.com/pjrpjr/bazaar-seo-geo",
             "stdio": {"command": "uvx", "args": ["--from", "git+https://github.com/pjrpjr/bazaar-seo-geo", "bazaar-seo-geo", "serve-mcp"]},
+            "remotes": [{"type": "streamable-http", "url": "https://bazaar-seo-geo.vercel.app/mcp"}],
+            "x402": {
+                "network": "eip155:8453",
+                "asset": "USDC",
+                "pay_to": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
+                "serp_pro": "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro",
+                "geo_dominator_pro": "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro",
+            },
             "tools": ["seo_serp_waterfall", "seo_domain_geo_audit", "seo_competitor_gap_scan", "seo_compile_compare_pages"],
         },
         indent=2,

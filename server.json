@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pjrpjr/bazaar-seo-geo",
   "title": "Bazaar SEO & GEO MCP",
-  "description": "Zero-dep SERP waterfall, AI-visibility audit, ArchiveCache & /compare/* GEO compiler.",
-  "version": "1.0.1",
+  "description": "Zero-dep SERP waterfall, AI-visibility audit, ArchiveCache & /compare/* GEO compiler + x402.",
+  "version": "1.0.2",
   "websiteUrl": "https://pjrpjr.github.io/bazaar-seo-geo/",
   "repository": {
     "url": "https://github.com/pjrpjr/bazaar-seo-geo",
@@ -12,10 +12,16 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/pjrpjr/bazaar-seo-geo:1.0.1",
+      "identifier": "ghcr.io/pjrpjr/bazaar-seo-geo:1.0.2",
       "transport": {
         "type": "stdio"
       }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar-seo-geo.vercel.app/mcp"
     }
   ],
   "_meta": {
@@ -28,9 +34,17 @@
         "seo_competitor_gap_scan",
         "seo_compile_compare_pages"
       ],
+      "x402_network": "eip155:8453",
+      "x402_asset": "USDC",
+      "x402_pay_to": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
       "x402_paid_cards": [
-        "bazaar_seo_serp_waterfall_live",
-        "bazaar_seo_geo_dominator_live"
+        "bazaar_seo_serp_waterfall_pro",
+        "bazaar_seo_geo_dominator_pro"
+      ],
+      "x402_endpoints": [
+        "https://bazaar-seo-geo.vercel.app/mcp",
+        "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro",
+        "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro"
       ],
       "live_portal": "https://pjrpjr.github.io/bazaar-seo-geo/"
     }

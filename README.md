@@ -21,6 +21,21 @@ Conventional SEO & AI-visibility APIs (DataForSEO LLM Mentions at `$0.103/call`,
 3. **Competitor Gap Scanner -> `<50 KB` Static GEO Compiler (`seo_competitor_gap_scan`, `seo_compile_compare_pages`)**:
    - Emits static, zero-CDN, accessible HTML `/compare/<peer>-vs-<brand>.html` pages + `llms.txt` + `llms-full.txt` + `robots.txt` + `sitemap.xml` + `.well-known/mcp.json`, sealed with SHA-256 and RFC 6962 Merkle roots.
 
+## Live Pay-Per-Call x402 API (Base Mainnet USDC, Zero Signup)
+
+- **Remote Streamable HTTP MCP (`x402 v2`, `eip155:8453`)**: [`https://bazaar-seo-geo.vercel.app/mcp`](https://bazaar-seo-geo.vercel.app/mcp)
+- **Causal Bazaar L1 SERP Waterfall (`bazaar_seo_serp_waterfall_pro`)**: [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro) — `$0.015` cold / `$0.0015` ArchiveCache repeat (`$0.00` on empty/WAF miss)
+- **Causal Bazaar L2 GEO Dominator (`bazaar_seo_geo_dominator_pro`)**: [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro) — `$0.120` cold / `$0.012` ArchiveCache repeat (`$0.00` on SSRF/miss)
+
+```bash
+# 1. Inspect HTTP 402 price quote & payment challenge cleanly (no charge)
+curl -i -X POST https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro \
+  -H "Content-Type: application/json" -d '{"input":{"query":"best serp api"}}'
+
+# 2. Or quote & invoke in 1 command via Causal Bazaar CLI (Base USDC)
+bazaar pay bazaar_seo_serp_waterfall_pro --quote
+```
+
 ## Quickstart
 
 ```bash
@@ -35,6 +50,9 @@ uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serp --qu
 
 # Start stdio JSON-RPC 2.0 MCP server (protocol 2024-11-05)
 uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-mcp
+
+# Or start Streamable HTTP /mcp + Coinbase x402 v2 Base USDC paywall
+uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-http --port 8787
 ```
 
 ## MCP Configuration
@@ -49,6 +67,8 @@ uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-mcp
   }
 }
 ```
+
+Remote HTTP MCP URL (`x402 v2`, Base Mainnet USDC): `https://bazaar-seo-geo.vercel.app/mcp`
 
 ## License
 

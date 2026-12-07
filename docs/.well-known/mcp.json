@@ -12,6 +12,19 @@
       "serve-mcp"
     ]
   },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar-seo-geo.vercel.app/mcp"
+    }
+  ],
+  "x402": {
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "pay_to": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
+    "serp_pro": "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro",
+    "geo_dominator_pro": "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro"
+  },
   "tools": [
     "seo_serp_waterfall",
     "seo_domain_geo_audit",

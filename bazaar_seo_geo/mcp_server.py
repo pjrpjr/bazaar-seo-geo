@@ -164,6 +164,11 @@ def main(argv: list[str] | None = None) -> int:
     p_cmp.add_argument("--out", required=True)
     p_cmp.add_argument("--portal-url", default="https://pjrpjr.github.io/bazaar-seo-geo")
 
+    p_http = sub.add_parser("serve-http", help="Run Streamable HTTP /mcp + Coinbase x402 v2 Base USDC server")
+    p_http.add_argument("--host", default="0.0.0.0")
+    p_http.add_argument("--port", type=int, default=int(__import__("os").environ.get("PORT") or 8787))
+    p_http.add_argument("--endpoint-url", default="https://bazaar-seo-geo.vercel.app/mcp")
+
     sub.add_parser("serve-mcp", help="Run stdio JSON-RPC 2.0 MCP server")
 
     args = ap.parse_args(argv)
@@ -172,6 +177,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "serve-mcp":
         return serve_mcp_stdio()
+    if args.cmd == "serve-http":
+        from .http_server import serve_mcp_http
+
+        return serve_mcp_http(host=args.host, port=args.port, endpoint_url=args.endpoint_url)
     if args.cmd == "serp":
         cache = ArchiveCacheLite(args.cache_db) if args.cache_db else None
         try:
