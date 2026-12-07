@@ -1,6 +1,6 @@
 """Zero-dependency SERP, AI-visibility & static /compare/* GEO compiler package."""
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 from .engine import (  # noqa: F401
     AI_BOTS,

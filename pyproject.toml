@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bazaar-seo-geo"
-version = "1.0.0"
+version = "1.0.1"
 description = "Zero-dependency Python 3 stdlib MCP server & CLI for multi-source SERP/keyword waterfalls, AI-visibility (llms.txt/JSON-LD/crawler) auditing, ArchiveCache 10% repeat pricing, and sub-50KB static /compare/* GEO site compilation."
 readme = "README.md"
 license = {text = "MIT"}
