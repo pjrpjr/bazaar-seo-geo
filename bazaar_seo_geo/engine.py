@@ -919,9 +919,9 @@ def compile_geo_site(
         "> Zero-dependency Python 3 stdlib MCP server, CLI, and static /compare/* GEO compiler.\n\n"
         f"## Docs & Discovery\n- [Homepage]({base}/)\n- [llms-full.txt]({base}/llms-full.txt)\n- [Sitemap]({base}/sitemap.xml)\n- [MCP Manifest]({base}/.well-known/mcp.json)\n\n"
         "## Live Base Mainnet USDC x402 Endpoints\n"
-        "- [Remote Streamable HTTP MCP (x402 v2)](https://bazaar-seo-geo.vercel.app/mcp): Pay-per-call USDC on Base (`eip155:8453`, $0.015-$0.120)\n"
         "- [bazaar_seo_serp_waterfall_pro](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro): $0.015 first hit / $0.0015 ArchiveCache repeat ($0 miss)\n"
-        "- [bazaar_seo_geo_dominator_pro](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro): $0.120 first hit / $0.012 ArchiveCache repeat ($0 miss)\n\n"
+        "- [bazaar_seo_geo_dominator_pro](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro): $0.120 first hit / $0.012 ArchiveCache repeat ($0 miss)\n"
+        "- [Glama MCP Server](https://glama.ai/mcp/servers/pjrpjr/bazaar-seo-geo): Public MCP directory & inspector\n\n"
         "## Live 11-Peer Comparisons\n" + "\n".join(llms_lines) + "\n"
     )
     llms_full = llms_txt + "\n## Raw Measured JSON Snapshot\n```json\n" + json.dumps({"captured_at_utc": captured_at, "peers": peers}, indent=2) + "\n```\n"
@@ -934,7 +934,6 @@ def compile_geo_site(
             "homepage": f"{base}/",
             "repository": "https://github.com/pjrpjr/bazaar-seo-geo",
             "stdio": {"command": "uvx", "args": ["--from", "git+https://github.com/pjrpjr/bazaar-seo-geo", "bazaar-seo-geo", "serve-mcp"]},
-            "remotes": [{"type": "streamable-http", "url": "https://bazaar-seo-geo.vercel.app/mcp"}],
             "x402": {
                 "network": "eip155:8453",
                 "asset": "USDC",

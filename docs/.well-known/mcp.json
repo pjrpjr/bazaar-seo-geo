@@ -12,12 +12,6 @@
       "serve-mcp"
     ]
   },
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://bazaar-seo-geo.vercel.app/mcp"
-    }
-  ],
   "x402": {
     "network": "eip155:8453",
     "asset": "USDC",

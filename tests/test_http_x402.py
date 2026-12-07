@@ -103,9 +103,7 @@ class TestHttpX402Server(unittest.TestCase):
         self.assertFalse(inner["x402_settlement"]["settled"])
         self.assertEqual(inner["x402_settlement"]["charged_usd"], 0)
 
-    def test_real_http_loopback_roundtrip_and_vercel_handler_class(self) -> None:
-        api_py = Path(__file__).resolve().parent.parent / "api" / "mcp.py"
-        self.assertTrue(api_py.is_file())
+    def test_real_http_loopback_roundtrip(self) -> None:
         srv = ThreadingHTTPServer(("127.0.0.1", 0), make_http_handler(endpoint_url="http://127.0.0.1/mcp"))
         port = srv.server_address[1]
         t = threading.Thread(target=srv.serve_forever, daemon=True)

@@ -18,12 +18,6 @@
       }
     }
   ],
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://bazaar-seo-geo.vercel.app/mcp"
-    }
-  ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "zero_external_dependencies": true,
@@ -42,7 +36,6 @@
         "bazaar_seo_geo_dominator_pro"
       ],
       "x402_endpoints": [
-        "https://bazaar-seo-geo.vercel.app/mcp",
         "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro",
         "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro"
       ],

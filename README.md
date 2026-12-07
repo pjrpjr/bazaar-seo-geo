@@ -3,6 +3,7 @@
 Zero-dependency Python 3 stdlib MCP server, CLI, and static GEO comparison compiler for AI search visibility, SERP/keyword waterfalls, and `ArchiveCache` cost reduction.
 
 - **Live GEO Showcase & 11-Peer Benchmarks**: [https://pjrpjr.github.io/bazaar-seo-geo/](https://pjrpjr.github.io/bazaar-seo-geo/)
+- **Glama MCP Listing & Inspector**: [![pjrpjr/bazaar-seo-geo MCP server](https://glama.ai/mcp/servers/pjrpjr/bazaar-seo-geo/badges/score.svg)](https://glama.ai/mcp/servers/pjrpjr/bazaar-seo-geo)
 - **Stateless `Causal Hand` Monorepo (`SPEC-004`)**: [https://github.com/pjrpjr/causal-bazaar-cards](https://github.com/pjrpjr/causal-bazaar-cards)
 
 ## Why It Exists
@@ -23,7 +24,6 @@ Conventional SEO & AI-visibility APIs (DataForSEO LLM Mentions at `$0.103/call`,
 
 ## Live Pay-Per-Call x402 API (Base Mainnet USDC, Zero Signup)
 
-- **Remote Streamable HTTP MCP (`x402 v2`, `eip155:8453`)**: [`https://bazaar-seo-geo.vercel.app/mcp`](https://bazaar-seo-geo.vercel.app/mcp)
 - **Causal Bazaar L1 SERP Waterfall (`bazaar_seo_serp_waterfall_pro`)**: [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro) — `$0.015` cold / `$0.0015` ArchiveCache repeat (`$0.00` on empty/WAF miss)
 - **Causal Bazaar L2 GEO Dominator (`bazaar_seo_geo_dominator_pro`)**: [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro) — `$0.120` cold / `$0.012` ArchiveCache repeat (`$0.00` on SSRF/miss)
 
@@ -35,6 +35,10 @@ curl -i -X POST https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_p
 # 2. Or quote & invoke in 1 command via Causal Bazaar CLI (Base USDC)
 bazaar pay bazaar_seo_serp_waterfall_pro --quote
 ```
+
+## Glama MCP Server & Inspector
+
+Try `bazaar-seo-geo` tools and inspect live metadata on Glama: [https://glama.ai/mcp/servers/pjrpjr/bazaar-seo-geo](https://glama.ai/mcp/servers/pjrpjr/bazaar-seo-geo) or via [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Quickstart
 
@@ -67,8 +71,6 @@ uvx --from git+https://github.com/pjrpjr/bazaar-seo-geo bazaar-seo-geo serve-htt
   }
 }
 ```
-
-Remote HTTP MCP URL (`x402 v2`, Base Mainnet USDC): `https://bazaar-seo-geo.vercel.app/mcp`
 
 ## License
 

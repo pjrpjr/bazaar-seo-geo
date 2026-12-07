@@ -167,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     p_http = sub.add_parser("serve-http", help="Run Streamable HTTP /mcp + Coinbase x402 v2 Base USDC server")
     p_http.add_argument("--host", default="0.0.0.0")
     p_http.add_argument("--port", type=int, default=int(__import__("os").environ.get("PORT") or 8787))
-    p_http.add_argument("--endpoint-url", default="https://bazaar-seo-geo.vercel.app/mcp")
+    p_http.add_argument("--endpoint-url", default="http://127.0.0.1:8787/mcp")
 
     sub.add_parser("serve-mcp", help="Run stdio JSON-RPC 2.0 MCP server")
 

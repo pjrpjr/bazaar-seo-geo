@@ -20,7 +20,7 @@ DEFAULT_PAY_TO = os.environ.get("BAZAAR_X402_PAY_TO", "0x3A12566500467fa34987BB5
 BASE_USDC_CONTRACT = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 BASE_CAIP2_NETWORK = "eip155:8453"
 DEFAULT_FACILITATOR_URL = os.environ.get("X402_FACILITATOR_URL", "https://facilitator.payai.network").rstrip("/")
-DEFAULT_ENDPOINT_URL = os.environ.get("BAZAAR_MCP_ENDPOINT_URL", "https://bazaar-seo-geo.vercel.app/mcp")
+DEFAULT_ENDPOINT_URL = os.environ.get("BAZAAR_MCP_ENDPOINT_URL", "http://127.0.0.1:8787/mcp")
 REPO_URL = "https://github.com/pjrpjr/bazaar-seo-geo"
 PORTAL_URL = "https://pjrpjr.github.io/bazaar-seo-geo/"
 
