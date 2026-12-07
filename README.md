@@ -22,17 +22,24 @@ Conventional SEO & AI-visibility APIs (DataForSEO LLM Mentions at `$0.103/call`,
 3. **Competitor Gap Scanner -> `<50 KB` Static GEO Compiler (`seo_competitor_gap_scan`, `seo_compile_compare_pages`)**:
    - Emits static, zero-CDN, accessible HTML `/compare/<peer>-vs-<brand>.html` pages + `llms.txt` + `llms-full.txt` + `robots.txt` + `sitemap.xml` + `.well-known/mcp.json`, sealed with SHA-256 and RFC 6962 Merkle roots.
 
-## Live Pay-Per-Call x402 API (Base Mainnet USDC, Zero Signup)
+## Live Hosted Streamable HTTP MCP + Pay-Per-Call x402 v2 (Base Mainnet USDC, Zero Signup)
 
-- **Causal Bazaar L1 SERP Waterfall (`bazaar_seo_serp_waterfall_pro`)**: [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro) — `$0.015` cold / `$0.0015` ArchiveCache repeat (`$0.00` on empty/WAF miss)
-- **Causal Bazaar L2 GEO Dominator (`bazaar_seo_geo_dominator_pro`)**: [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro) — `$0.120` cold / `$0.012` ArchiveCache repeat (`$0.00` on SSRF/miss)
+- **SERP Waterfall Streamable HTTP MCP**: [`https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro/mcp`](https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro/mcp) (`initialize` & `tools/list` free; `tools/call` `$0.015` cold / `$0.0015` repeat ArchiveCache via Coinbase `x402 v2` `PAYMENT-SIGNATURE`, `$0` miss)
+- **GEO Dominator Streamable HTTP MCP**: [`https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_geo_dominator_pro/mcp`](https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_geo_dominator_pro/mcp) (`initialize` & `tools/list` free; `tools/call` `$0.120` cold / `$0.012` repeat ArchiveCache via Coinbase `x402 v2` `PAYMENT-SIGNATURE`, `$0` miss)
+- **REST x402 Endpoints**: [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro) and [`https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro`](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro)
+- **Official MCP Registry**: [`io.github.pjrpjr/bazaar-seo-geo`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fbazaar-seo-geo/versions/latest)
 
 ```bash
-# 1. Inspect HTTP 402 price quote & payment challenge cleanly (no charge)
+# 1. Discover Streamable HTTP MCP tools cleanly (free HTTP 200)
+curl -s -X POST https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro/mcp \
+  -H "Content-Type: application/json" -H "Accept: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+
+# 2. Inspect HTTP 402 price quote & x402 v2 PAYMENT-REQUIRED challenge (no charge)
 curl -i -X POST https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro \
   -H "Content-Type: application/json" -d '{"input":{"query":"best serp api"}}'
 
-# 2. Or quote & invoke in 1 command via Causal Bazaar CLI (Base USDC)
+# 3. Or quote & invoke in 1 command via Causal Bazaar CLI (Base USDC)
 bazaar pay bazaar_seo_serp_waterfall_pro --quote
 ```
 

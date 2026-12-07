@@ -3,7 +3,7 @@
   "name": "io.github.pjrpjr/bazaar-seo-geo",
   "title": "Bazaar SEO & GEO MCP",
   "description": "Zero-dep SERP waterfall, AI-visibility audit, ArchiveCache & /compare/* GEO compiler + x402.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://pjrpjr.github.io/bazaar-seo-geo/",
   "repository": {
     "url": "https://github.com/pjrpjr/bazaar-seo-geo",
@@ -12,10 +12,20 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/pjrpjr/bazaar-seo-geo:1.0.2",
+      "identifier": "ghcr.io/pjrpjr/bazaar-seo-geo:1.0.3",
       "transport": {
         "type": "stdio"
       }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_geo_dominator_pro/mcp"
     }
   ],
   "_meta": {
@@ -34,6 +44,10 @@
       "x402_paid_cards": [
         "bazaar_seo_serp_waterfall_pro",
         "bazaar_seo_geo_dominator_pro"
+      ],
+      "x402_mcp_endpoints": [
+        "https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro/mcp",
+        "https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_geo_dominator_pro/mcp"
       ],
       "x402_endpoints": [
         "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro",

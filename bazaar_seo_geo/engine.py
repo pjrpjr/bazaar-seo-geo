@@ -840,7 +840,7 @@ def compile_geo_site(
         "name": "bazaar-seo-geo",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "1.0.2",
+        "softwareVersion": "1.0.3",
         "license": "https://opensource.org/licenses/MIT",
         "url": f"{base}/",
         "codeRepository": "https://github.com/pjrpjr/bazaar-seo-geo",
@@ -920,7 +920,9 @@ def compile_geo_site(
         f"## Docs & Discovery\n- [Homepage]({base}/)\n- [llms-full.txt]({base}/llms-full.txt)\n- [Sitemap]({base}/sitemap.xml)\n- [MCP Manifest]({base}/.well-known/mcp.json)\n\n"
         "## Live Base Mainnet USDC x402 Endpoints\n"
         "- [bazaar_seo_serp_waterfall_pro](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro): $0.015 first hit / $0.0015 ArchiveCache repeat ($0 miss)\n"
+        "- [bazaar_seo_serp_waterfall_pro MCP](https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro/mcp): Hosted Streamable HTTP MCP + Coinbase x402 v2 (`PAYMENT-SIGNATURE`)\n"
         "- [bazaar_seo_geo_dominator_pro](https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro): $0.120 first hit / $0.012 ArchiveCache repeat ($0 miss)\n"
+        "- [bazaar_seo_geo_dominator_pro MCP](https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_geo_dominator_pro/mcp): Hosted Streamable HTTP MCP + Coinbase x402 v2 (`PAYMENT-SIGNATURE`)\n"
         "- [Glama MCP Server](https://glama.ai/mcp/servers/pjrpjr/bazaar-seo-geo): Public MCP directory & inspector\n\n"
         "## Live 11-Peer Comparisons\n" + "\n".join(llms_lines) + "\n"
     )
@@ -939,7 +941,9 @@ def compile_geo_site(
                 "asset": "USDC",
                 "pay_to": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
                 "serp_pro": "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_serp_waterfall_pro",
+                "serp_pro_mcp": "https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro/mcp",
                 "geo_dominator_pro": "https://bazaar.fastmesh.dev/x402/use/bazaar_seo_geo_dominator_pro",
+                "geo_dominator_pro_mcp": "https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_geo_dominator_pro/mcp",
             },
             "tools": ["seo_serp_waterfall", "seo_domain_geo_audit", "seo_competitor_gap_scan", "seo_compile_compare_pages"],
         },
