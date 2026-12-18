@@ -1,5 +1,7 @@
 # bazaar-seo-geo
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pjrpjr-bazaar-seo-geo-af2f27d4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pjrpjr-bazaar-seo-geo-af2f27d4)
+
 Zero-dependency Python 3 stdlib MCP server, CLI, and static GEO comparison compiler for AI search visibility, SERP/keyword waterfalls, and `ArchiveCache` cost reduction.
 
 - **Live GEO Showcase & 11-Peer Benchmarks**: [https://pjrpjr.github.io/bazaar-seo-geo/](https://pjrpjr.github.io/bazaar-seo-geo/)
